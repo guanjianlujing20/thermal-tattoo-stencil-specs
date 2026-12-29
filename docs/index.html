@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>1:1 Thermal Tattoo Stencil Tiling &amp; DPI Calculator (A4, Letter, 14" Spirit Legal)</title>
+  <meta name="description" content="Free open-source 1:1 tattoo stencil multi-page poster tiling and 203/300 DPI pixel calculator for Phomemo M08F, Munbyn ITP05/06, Ozer, Brother PocketJet, and Epson EcoTank printers." />
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      background: #0b0b12; color: #f4f4f6; line-height: 1.55;
+    }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 36px 20px 64px; }
+    .badge {
+      display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      color: #c4b5fd; background: rgba(124, 92, 255, 0.16); border: 1px solid rgba(167, 139, 250, 0.35);
+    }
+    h1 { font-size: 30px; line-height: 1.15; margin: 14px 0 8px; letter-spacing: -0.02em; }
+    p.lead { color: #a1a1aa; margin: 0 0 26px; font-size: 15px; }
+    .card {
+      background: #13131e; border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 22px;
+      margin-bottom: 20px;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+    label { display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px; }
+    input, select {
+      width: 100%; padding: 10px 12px; border-radius: 10px; font-size: 15px;
+      background: #0b0b12; color: #fff; border: 1px solid rgba(255,255,255,0.16);
+    }
+    .results {
+      margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px;
+    }
+    .stat {
+      background: rgba(124,92,255,0.1); border: 1px solid rgba(167,139,250,0.3);
+      border-radius: 12px; padding: 14px;
+    }
+    .stat .k { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: #a78bfa; font-weight: 700; }
+    .stat .v { font-size: 20px; font-weight: 800; color: #fff; margin-top: 4px; }
+    .stat .s { font-size: 12px; color: #94a3b8; margin-top: 2px; }
+    h2 { font-size: 19px; margin: 0 0 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 10px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { color: #94a3b8; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; }
+    tr:last-child td { border-bottom: none; }
+    .table-wrap { overflow-x: auto; }
+    ul.links { margin: 8px 0 0; padding-left: 18px; }
+    ul.links li { margin-bottom: 8px; font-size: 14px; }
+    a { color: #a78bfa; text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+    .cta-box {
+      background: linear-gradient(135deg, rgba(124,58,237,0.2), rgba(16,185,129,0.12));
+      border: 1px solid rgba(167,139,250,0.4);
+    }
+    footer { color: #71717a; font-size: 12px; margin-top: 28px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="badge">MIT Open-Source Utility · 0.35" Margin Specs</span>
+    <h1>1:1 Thermal Tattoo Stencil Tiling &amp; DPI Calculator</h1>
+    <p class="lead">Compute exact multi-page poster tile grids and native 203/300 DPI pixel targets for Phomemo M08F, Munbyn ITP05/06, Ozer, Brother PocketJet, and converted Epson EcoTank stencil printers.</p>
+
+    <section class="card">
+      <h2>Calculate Your Tile Grid</h2>
+      <div class="grid">
+        <div>
+          <label for="widthVal">Design Width</label>
+          <input id="widthVal" type="number" min="0.5" max="40" step="0.25" value="12" />
+        </div>
+        <div>
+          <label for="unit">Unit</label>
+          <select id="unit">
+            <option value="in" selected>Inches (in)</option>
+            <option value="cm">Centimeters (cm)</option>
+          </select>
+        </div>
+        <div>
+          <label for="ratio">Aspect Ratio (W / H)</label>
+          <input id="ratio" type="number" min="0.2" max="5" step="0.05" value="1.2" />
+        </div>
+        <div>
+          <label for="paper">Thermal Paper Sheet</label>
+          <select id="paper">
+            <option value="a4">A4 (Phomemo M08F / Munbyn / Ozer)</option>
+            <option value="letter" selected>US Letter (8.5 × 11 in)</option>
+            <option value="legal">US Legal / 14" Spirit Long (8.5 × 14 in)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="results">
+        <div class="stat">
+          <div class="k">Physical Size</div>
+          <div class="v" id="outSize">12.0" × 10.0"</div>
+          <div class="s" id="outCm">30.5 × 25.4 cm</div>
+        </div>
+        <div class="stat">
+          <div class="k">Sheets Needed</div>
+          <div class="v" id="outPages">2 pages</div>
+          <div class="s" id="outGrid">2 cols × 1 row (0.35" margins)</div>
+        </div>
+        <div class="stat">
+          <div class="k">300 DPI Target</div>
+          <div class="v" id="out300">3600 × 3000 px</div>
+          <div class="s">Brother PJ-773 / PJ-863 / Epson</div>
+        </div>
+        <div class="stat">
+          <div class="k">203 DPI Target</div>
+          <div class="v" id="out203">2436 × 2030 px</div>
+          <div class="s">Phomemo M08F / Munbyn / Ozer</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Printer Compatibility &amp; Mirror Rules</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Printer</th><th>Native DPI</th><th>Paper Preset</th><th>Mirror?</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Phomemo M08F / M832</td><td>203 DPI</td><td>A4 / Letter</td><td>Yes (Mirrored ON)</td></tr>
+            <tr><td>Munbyn ITP05 / ITP06</td><td>203 DPI</td><td>A4 / Letter</td><td>Yes (Mirrored ON)</td></tr>
+            <tr><td>Ozer M08 / Quick Stencil</td><td>203 DPI</td><td>A4 / Letter</td><td>Yes (Mirrored ON)</td></tr>
+            <tr><td>Brother PocketJet PJ-773 / PJ-863</td><td>300 DPI</td><td>Letter / 14" Legal</td><td>Yes (Mirrored ON)</td></tr>
+            <tr><td>Converted Epson EcoTank ET-2800 / ET-2850</td><td>300 DPI+</td><td>Letter / A4</td><td>Yes (Mirrored ON)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card cta-box">
+      <h2>Live Browser Stencil Formatters (Free Unlimited Previews)</h2>
+      <p style="margin:0 0 8px;color:#d4d4d8;font-size:14px;">Convert any photo or portrait directly in your browser with automatic background removal, horizontal mirroring, 3-tone shading maps, and 1:1 300 DPI PDF exports:</p>
+      <ul class="links">
+        <li><a href="https://maketattoostencil.com/thermal-printer-stencil">1:1 Thermal Printer Tattoo Stencil Formatter</a> — universal A4 / US Letter / 14" Legal PDF export</li>
+        <li><a href="https://maketattoostencil.com/sleeve-tattoo-stencil-tiling">Multi-Page Sleeve &amp; Back Piece Tiling Tool</a> — automatic aligned borders &amp; page labels</li>
+        <li><a href="https://maketattoostencil.com/phomemo-m08f-tattoo-stencil">Phomemo M08F Tattoo Stencil Preset</a> — tuned for 203 DPI portable thermal heads</li>
+        <li><a href="https://maketattoostencil.com/brother-pocketjet-tattoo-stencil">Brother PocketJet 300 DPI Stencil Formatter</a> — native 300 DPI &amp; 14" Spirit Legal</li>
+      </ul>
+    </section>
+
+    <footer>
+      Open-source MIT specs: <a href="https://github.com/guanjianlujing20/thermal-tattoo-stencil-specs">github.com/guanjianlujing20/thermal-tattoo-stencil-specs</a>
+    </footer>
+  </div>
+
+  <script>
+    const SHEETS = {
+      a4: { pw: 7.57, ph: 10.99 },
+      letter: { pw: 7.80, ph: 10.30 },
+      legal: { pw: 7.80, ph: 13.30 },
+    };
+    const els = ['widthVal', 'unit', 'ratio', 'paper'].map(id => document.getElementById(id));
+    function recalc() {
+      const rawW = Math.max(0.5, parseFloat(els[0].value) || 6);
+      const unit = els[1].value;
+      const wIn = unit === 'cm' ? rawW / 2.54 : rawW;
+      const ratio = Math.max(0.2, parseFloat(els[2].value) || 1);
+      const hIn = wIn / ratio;
+      const sheet = SHEETS[els[3].value] || SHEETS.letter;
+      const cols = Math.max(1, Math.ceil((wIn - 1e-4) / sheet.pw));
+      const rows = Math.max(1, Math.ceil((hIn - 1e-4) / sheet.ph));
+      const total = cols * rows;
+      document.getElementById('outSize').textContent = `${wIn.toFixed(1)}" × ${hIn.toFixed(1)}"`;
+      document.getElementById('outCm').textContent = `${(wIn * 2.54).toFixed(1)} × ${(hIn * 2.54).toFixed(1)} cm`;
+      document.getElementById('outPages').textContent = `${total} ${total === 1 ? 'page' : 'pages'}`;
+      document.getElementById('outGrid').textContent = `${cols} ${cols === 1 ? 'col' : 'cols'} × ${rows} ${rows === 1 ? 'row' : 'rows'} (0.35" margins)`;
+      document.getElementById('out300').textContent = `${Math.round(wIn * 300)} × ${Math.round(hIn * 300)} px`;
+      document.getElementById('out203').textContent = `${Math.round(wIn * 203)} × ${Math.round(hIn * 203)} px`;
+    }
+    els.forEach(el => el.addEventListener('input', recalc));
+    recalc();
+  </script>
+</body>
+</html>
