@@ -1,0 +1,41 @@
+{
+  "marginIn": 0.35,
+  "layers": [
+    { "order": 1, "name": "White master sheet", "action": "keep", "note": "Transfer dye bonds to this top sheet." },
+    { "order": 2, "name": "Milky translucent protective tissue", "action": "discard", "note": "Always pull out and discard before printing." },
+    { "order": 3, "name": "Purple carbon hectograph sheet", "action": "keep", "note": "Transfers purple ink under thermal heat." },
+    { "order": 4, "name": "Yellow backing sheet", "action": "keep", "note": "Supports paper feed alignment." }
+  ],
+  "sheets": {
+    "a4": {
+      "id": "a4",
+      "label": "A4 (Phomemo M08F / Ozer / Munbyn)",
+      "widthIn": 8.27,
+      "heightIn": 11.69,
+      "widthMm": 210,
+      "heightMm": 297,
+      "printableWidthIn": 7.57,
+      "printableHeightIn": 10.99
+    },
+    "letter": {
+      "id": "letter",
+      "label": "US Letter (8.5 x 11 in)",
+      "widthIn": 8.5,
+      "heightIn": 11.0,
+      "widthMm": 215.9,
+      "heightMm": 279.4,
+      "printableWidthIn": 7.8,
+      "printableHeightIn": 10.3
+    },
+    "legal": {
+      "id": "legal",
+      "label": "US Legal / Spirit Long (8.5 x 14 in)",
+      "widthIn": 8.5,
+      "heightIn": 14.0,
+      "widthMm": 215.9,
+      "heightMm": 355.6,
+      "printableWidthIn": 7.8,
+      "printableHeightIn": 13.3
+    }
+  }
+}

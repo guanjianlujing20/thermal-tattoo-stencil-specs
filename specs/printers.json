@@ -1,0 +1,78 @@
+{
+  "updated": "2026-12-29",
+  "printers": [
+    {
+      "id": "phomemo-m08f",
+      "brand": "Phomemo",
+      "models": ["M08F-Tattoo", "M08F-Letter", "M832"],
+      "type": "thermal",
+      "nativeDpi": 203,
+      "supportedPaper": ["a4", "letter"],
+      "mirrorRequired": true,
+      "recommendedMode": "bold-outline",
+      "tips": [
+        "Remove the milky translucent protective tissue sheet before feeding 4-layer Spirit paper.",
+        "Strip all mid-grey gradients to pure #FFFFFF / #000000 so 203 DPI thermal heads do not burn solid carbon blobs.",
+        "Export a full-sheet 1:1 PDF and disable Fit-to-Page scaling inside the Phomemo app or desktop driver."
+      ]
+    },
+    {
+      "id": "munbyn-itp",
+      "brand": "Munbyn",
+      "models": ["ITP05", "ITP06"],
+      "type": "thermal",
+      "nativeDpi": 203,
+      "supportedPaper": ["a4", "letter"],
+      "mirrorRequired": true,
+      "recommendedMode": "bold-outline",
+      "tips": [
+        "Use Bold or >= 55% line weight to prevent thin single-pixel dropouts at 203 DPI.",
+        "Import full-page 1:1 PDFs rather than tightly cropped PNGs to avoid Luck Jingle auto-margin shrinking."
+      ]
+    },
+    {
+      "id": "ozer-m08",
+      "brand": "Ozer",
+      "models": ["Ozer M08", "Ozer Quick Stencil"],
+      "type": "thermal",
+      "nativeDpi": 203,
+      "supportedPaper": ["a4", "letter"],
+      "mirrorRequired": true,
+      "recommendedMode": "bold-outline",
+      "tips": [
+        "Feed the white master sheet face-up per arrow guide after removing the translucent tissue layer.",
+        "Pause 2-3 minutes between consecutive large shaded prints to let the thermal head cool."
+      ]
+    },
+    {
+      "id": "brother-pocketjet",
+      "brand": "Brother",
+      "models": ["PJ-763", "PJ-773", "PJ-863", "PJ-883"],
+      "type": "thermal",
+      "nativeDpi": 300,
+      "supportedPaper": ["letter", "legal", "a4"],
+      "mirrorRequired": true,
+      "recommendedMode": "shading-guide",
+      "tips": [
+        "Match 300 DPI PDF exports to the native PocketJet head resolution for razor-sharp fine-line and portrait stencils.",
+        "Keep driver Density at Medium (5-6) to prevent lateral hectograph dye bleed on Spirit paper.",
+        "Use 8.5x14 inch US Legal Spirit sheets for full-length forearm, shin, and spine pieces."
+      ]
+    },
+    {
+      "id": "epson-ecotank",
+      "brand": "Epson",
+      "models": ["ET-2800", "ET-2850", "ET-2720", "ET-2803"],
+      "type": "inkjet-stencil-converted",
+      "nativeDpi": 300,
+      "supportedPaper": ["letter", "a4"],
+      "mirrorRequired": true,
+      "recommendedMode": "shading-guide",
+      "tips": [
+        "Print at 100% Actual Size via AirPrint, Epson Smart Panel, or native desktop drivers with Plain/Matte High Quality.",
+        "Use 3-tone topographic shading maps for micro-realism portraits to avoid pooling excess methyl-violet stencil ink.",
+        "Print a small nozzle-check page every 3-5 days to keep stencil ink from drying in micro-piezo heads."
+      ]
+    }
+  ]
+}
